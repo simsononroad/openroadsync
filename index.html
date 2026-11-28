@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stilus.css">
+  <link rel="stylesheet" href="stilus.css?v=3">
 </head>
 <body>
 
@@ -255,34 +255,50 @@
 
   <section id="telepites" class="area">
     <h2 class="area-title">Telepítés</h2>
-    <ol class="steps">
-      <li>
-        <h3>APK telepítése</h3>
-        <p>Töltsd le a kész APK-t, és nyisd meg a telefonon (az Android megkérdezi, engedélyezed-e
-          a telepítést ebből a forrásból). Vagy buildeld Android Studióban a projektet.</p>
-        <p><a class="cta cta-small" href="https://github.com/simsononroad/OpenRoadSync_app/tree/main/updates" data-apk>APK letöltése (<span data-apk-size>5,7 MB</span>)</a></p>
-      </li>
-      <li>
-        <h3>Az eredeti RoadSync leállítása</h3>
-        <p>A motor egyszerre egy appal tart kapcsolatot. A Bluetooth-párosítás maradjon meg.</p>
-      </li>
-      <li>
-        <h3>Engedélyek</h3>
-        <p>A főképernyő lépésenként végigvezet: Bluetooth, helyzet, értesítések olvasása,
-          háttérben futás, navigáció indítása a motorról.</p>
-      </li>
-      <li>
-        <h3>Motor kiválasztása, kapcsolat bekapcsolása</h3>
-        <p>Válaszd a „HONDA BTU …” eszközt, és kapcsold be a kapcsolatot. Ezután a motor
-          bekapcsolásakor magától csatlakozik.</p>
-      </li>
-      <li>
-        <h3>Ha kell: telefon vezérlés</h3>
-        <p>Beállítások, Telefon vezérlés a motorról, majd Akadálymentesség. Ha az Android
-          „Korlátozott beállítás”-t ír: Alkalmazásinformáció, ⋮ menü, „Korlátozott beállítások
-          engedélyezése”.</p>
-      </li>
-    </ol>
+    <p class="area-lead">Az app nem az áruházból jön, ezért az Android néhány ellenőrzést kér –
+      a videó minden lépést megmutat.</p>
+    <div class="install">
+      <ol class="steps">
+        <li>
+          <h3>APK letöltése</h3>
+          <p>Töltsd le, és nyisd meg a letöltések közül. Ha fent van egy régebbi (1.0 előtti)
+            OpenRoadSync, előbb távolítsd el – az másik kulccsal van aláírva.</p>
+          <p><a class="cta cta-small" href="https://github.com/simsononroad/OpenRoadSync_app/tree/main/updates" data-apk>APK letöltése (<span data-apk-size>5,7 MB</span>)</a></p>
+        </li>
+        <li>
+          <h3>Ismeretlen forrás és Play Protect</h3>
+          <p>A böngészőnek engedélyezd: „Engedélyezés ebből a forrásból”. Telepítéskor a Play Protect
+            ablakban: „További részletek”, majd „Telepítés mégis”.</p>
+        </li>
+        <li>
+          <h3>Engedélyek</h3>
+          <p>A főképernyő „Beállítás szükséges” listája végigvezet: helyzet, közeli eszközök,
+            értesítések, más appok fölötti megjelenés, háttérben futás.</p>
+        </li>
+        <li>
+          <h3>Korlátozott beállítások</h3>
+          <p>Az értesítések olvasását (és a telefon vezérlését) az Android letiltja az áruházon
+            kívüli appoknál. Alkalmazásinformáció, ⋮ menü, „Korlátozott beállítások engedélyezése”,
+            utána bekapcsolható.</p>
+        </li>
+        <li>
+          <h3>Az eredeti RoadSync leállítása</h3>
+          <p>A motor egyszerre egy appal tart kapcsolatot. A Bluetooth-párosítás maradjon meg.</p>
+        </li>
+        <li>
+          <h3>Motor kiválasztása, kapcsolat bekapcsolása</h3>
+          <p>Válaszd a „HONDA BTU …” eszközt, és kapcsold be a kapcsolatot. Ezután a motor
+            bekapcsolásakor magától csatlakozik. Az új verziókat az app maga jelzi és telepíti.</p>
+        </li>
+      </ol>
+      <figure class="install-video">
+        <video controls preload="none" playsinline poster="kepek/telepites-video.webp" width="720" height="1900">
+          <source src="video/telepites.mp4" type="video/mp4">
+          <a href="video/telepites.mp4">A telepítő videó letöltése</a>
+        </video>
+        <figcaption>A telepítés lépésről lépésre (3:42), magyar Android 16-on.</figcaption>
+      </figure>
+    </div>
   </section>
 
 </main>
@@ -293,6 +309,6 @@
     a vezetésről – használat saját felelősségre.</p>
 </footer>
 
-<script src="letoltes.js"></script>
+<script src="letoltes.js?v=3"></script>
 </body>
 </html>
