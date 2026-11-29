@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenRoadSync</title>
-  <meta name="description" content="Nem hivatalos RoadSync-helyettesítő Androidra: OsmAnd navigáció, zene, értesítések és a telefonod vezérlése a Honda kormánygombjairól.">
+  <meta name="description" content="Nem hivatalos RoadSync-helyettesítő Androidra: navigáció OsmAnd-dal vagy Google Térképpel, zene, értesítések és a telefonod vezérlése a Honda kormánygombjairól.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stilus.css?v=3">
+  <link rel="stylesheet" href="stilus.css?v=5">
 </head>
 <body>
 
@@ -18,6 +18,7 @@
     <ul>
       <li><a href="#mit-tud">Mit tud</a></li>
       <li><a href="#osszevetes">Összevetés</a></li>
+      <li><a href="#menu">Menü</a></li>
       <li><a href="#gombok">Gombok</a></li>
       <li><a href="#telepites">Telepítés</a></li>
       <li><a href="kiprobalas.html">Kipróbálás</a></li>
@@ -27,7 +28,7 @@
 
   <div class="hero">
     <div class="hero-text">
-      <h1>A Honda kijelződ most OsmAnd-dal navigál.</h1>
+      <h1>A Honda kijelződ most OsmAnd-dal vagy Google Térképpel navigál.</h1>
       <p class="lead">Nem hivatalos RoadSync-helyettesítő Androidra. Navigáció, zene, értesítések,
         sőt az egész telefonod – a kormány bal oldali gombjairól, a motor saját TFT kijelzőjén.</p>
       <p class="hero-cta">
@@ -71,8 +72,9 @@
 
     <article class="feature">
       <div class="feature-text">
-        <h3>Navigáció OsmAnd-dal</h3>
-        <p>A motor menüjéből választasz célt, a telefon OsmAnd-ja elindítja az útvonalat, a kijelzőn
+        <h3>Navigáció OsmAnd-dal vagy Google Térképpel</h3>
+        <p>A motor menüjéből választasz célt, a telefonon a választott app (OsmAnd vagy Google Térkép)
+          elindítja az útvonalat, a kijelzőn
           megjelenik a navigációs képernyő és az utasítások sávja.</p>
         <ul>
           <li>Haza, Munkahely, mentett célok – bármelyik appból felvehetők megosztással.</li>
@@ -190,7 +192,7 @@
       <div class="col col-more">
         <h3>Többet tud</h3>
         <ul>
-          <li>OsmAnd navigáció: offline térkép, motoros profil, fiók nélkül</li>
+          <li>Navigáció OsmAnd-dal (offline térkép, motoros profil, fiók nélkül) vagy Google Térképpel</li>
           <li>Közeli helyek OpenStreetMap-ből, találati listával</li>
           <li>Mentett célok megosztással bármelyik appból</li>
           <li>Bármelyik zenelejátszó, hangerő a kormányról</li>
@@ -198,8 +200,8 @@
           <li>Az egész telefon vezérlése a gombokkal</li>
           <li>Gyorsgombok: appok, Home Assistant, Automate, Tasker</li>
           <li>Időjárás a motoron: most, a célnál, 6 óra és 3 nap előre, eső-figyelmeztetés a sávban</li>
-          <li>0-100 gyorsulásmérés tizedmásodpercre, és saját csempék (szöveg, akku, net, dátum, naptár)</li>
-          <li>Átállítható gombkiosztás</li>
+          <li>0-100 gyorsulásmérés tizedmásodpercre vagy stopper köridőkkel (a motoron váltható), és saját csempék (szöveg, akku, net, dátum, naptár)</li>
+          <li>Átállítható gombkiosztás és személyre szabható motor menü (sorrend, nevek, ikonok, színek)</li>
           <li>Telefonos dashboard, OLED móddal</li>
           <li>Fejlesztői mód naplóval</li>
         </ul>
@@ -209,6 +211,7 @@
         <ul>
           <li>Üzenetek felolvasása és megválaszolása nincs</li>
           <li>Hangvezérlés nincs</li>
+          <li>Google Térképnél a kanyar irányát a nyíl képéből becsüli; egy ritka manőver egyenes nyílként jelenhet meg</li>
           <li>A motor betűkészletében nincs ő és ű, helyettük ö és ü látszik</li>
           <li>A hitelesítés a naplóból kimásolt tokennel megy; motor-szoftverfrissítés után elromolhat</li>
           <li>Kézi telepítés, néhány Android-engedélyt magadnak kell megadni</li>
@@ -224,6 +227,75 @@
           <li>A motor órája a telefonról áll be</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="menu" class="area">
+    <h2 class="area-title">A motor menüje</h2>
+    <p class="area-lead">Így épül fel a menü a kijelzőn: ▴/▾ lapoz, ▸ belép, ◂ visszalép. Minden lista sorrendje,
+      a pontok neve, ikonja és a főmenü színei átállíthatók a telefonon (Beállítások → Motor menü), a ritkán
+      használt pontok elrejthetők, és az is, melyik pont legyen kijelölve kapcsolódáskor.</p>
+    <div class="mtree-board">
+      <ul class="mtree" aria-label="A motor menüfája">
+        <li><span class="mnode mnode-root">Főmenü</span>
+          <ul>
+            <li><span class="mnode c-wx">Időjárás<small>ha be van kapcsolva</small></span>
+              <ul>
+                <li><span class="mnode">Most</span></li>
+                <li><span class="mnode mnode-cond">Célnál<small>navigáció közben</small></span></li>
+                <li><span class="mnode">Következő órák</span></li>
+                <li><span class="mnode">Következő napok</span></li>
+                <li><span class="mnode">Frissítés</span></li>
+              </ul>
+            </li>
+            <li><span class="mnode c-nav">Navigáció</span>
+              <ul>
+                <li><span class="mnode mnode-cond">Navigálás · Leállítás<small>navigáció közben</small></span></li>
+                <li><span class="mnode">Haza · Munkahely</span></li>
+                <li><span class="mnode">Mentett célok</span>
+                  <ul><li><span class="mnode mnode-leaf">a mentett célok</span></li></ul>
+                </li>
+                <li><span class="mnode">Közeli helyek</span>
+                  <ul>
+                    <li><span class="mnode">Benzinkút · Parkoló · Bolt · ATM · Szerviz</span>
+                      <ul><li><span class="mnode mnode-leaf">találati lista névvel, távolsággal</span></li></ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li><span class="mnode c-music">Zene</span>
+              <ul><li><span class="mnode mnode-leaf">cím, előadó, hangerő</span></li></ul>
+            </li>
+            <li><span class="mnode c-msg">Értesítések</span>
+              <ul><li><span class="mnode mnode-leaf">a legutóbbi 20, lapozható</span></li></ul>
+            </li>
+            <li><span class="mnode c-phone">Telefon</span>
+              <ul>
+                <li><span class="mnode mnode-cond">Folyamatban<small>hívás közben</small></span></li>
+                <li><span class="mnode">Hívás</span>
+                  <ul>
+                    <li><span class="mnode">Kedvencek · Legutóbbi hívások</span></li>
+                    <li><span class="mnode">Névjegyek</span>
+                      <ul><li><span class="mnode mnode-leaf">kezdőbetű → név → hívás?</span></li></ul>
+                    </li>
+                  </ul>
+                </li>
+                <li><span class="mnode">Teljes vezérlés</span></li>
+                <li><span class="mnode">Gyorsgombok</span></li>
+              </ul>
+            </li>
+            <li><span class="mnode c-music">0-100 / Stopper</span>
+              <ul><li><span class="mnode mnode-leaf">▴ vált a két mód között</span></li></ul>
+            </li>
+            <li><span class="mnode c-nav">Saját</span>
+              <ul><li><span class="mnode mnode-leaf">saját csempék, lapozhatók</span></li></ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <p class="mtree-legend"><span><span class="lg lg-cond"></span>csak bizonyos helyzetben látszik</span>
+        <span><span class="lg lg-leaf"></span>képernyő vagy lista, nem menüpont</span></p>
     </div>
   </section>
 
@@ -309,6 +381,6 @@
     a vezetésről – használat saját felelősségre.</p>
 </footer>
 
-<script src="letoltes.js?v=3"></script>
+<script src="letoltes.js?v=5"></script>
 </body>
 </html>

@@ -266,6 +266,84 @@ main { padding: 0 clamp(16px, 4vw, 56px); }
 .install-video video { display: block; width: 100%; height: auto; border-radius: 22px; border: 7px solid #15181b; background: #22272c; }
 .install-video figcaption { color: var(--ink-soft); font-size: 15px; margin-top: 10px; }
 
+/* ---------------------------------------------------------------- menüfa
+   Mint a vázlaton: sötét rácsos tábla, fehér keretes dobozok, nyilak. Széles képernyőn balról
+   jobbra ágazik, keskenyen lefelé, behúzással. */
+.mtree-board {
+  --wire: #e9edf0;
+  margin-top: 28px;
+  background-color: var(--asphalt);
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-radius: 10px;
+  padding: clamp(18px, 3vw, 36px);
+  overflow-x: auto;
+  color: #f2f4f5;
+}
+.mtree, .mtree ul { list-style: none; margin: 0; padding: 0; }
+.mtree ul { position: relative; display: flex; flex-direction: column; justify-content: center; padding-left: 44px; }
+.mtree li { position: relative; display: flex; align-items: center; padding: 5px 0; }
+.mtree > li { padding: 0; }
+/* a szülőből kiinduló szakasz */
+.mtree ul::before { content: ""; position: absolute; left: 0; top: 50%; width: 22px; border-top: 1.5px solid var(--wire); }
+/* függőleges gerinc + vízszintes bekötés a gyerekhez */
+.mtree ul > li::before { content: ""; position: absolute; left: -22px; top: 50%; width: 22px; border-top: 1.5px solid var(--wire); }
+.mtree ul > li::after { content: ""; position: absolute; left: -22px; top: 0; bottom: 0; border-left: 1.5px solid var(--wire); }
+.mtree ul > li:first-child::after { top: 50%; }
+.mtree ul > li:last-child::after { bottom: 50%; }
+.mtree ul > li:only-child::after { display: none; }
+.mnode {
+  position: relative; flex: none;
+  display: inline-flex; flex-direction: column; justify-content: center;
+  min-width: 128px; max-width: 220px; min-height: 44px;
+  padding: 8px 14px; margin-left: 0;
+  background: #15181b; border: 1.5px solid var(--wire); border-radius: 9px;
+  font: 500 16px/1.2 var(--body); color: #f2f4f5;
+}
+/* nyílhegy a doboz bal szélén */
+.mtree ul .mnode::before {
+  content: ""; position: absolute; left: -8px; top: 50%; margin-top: -5px;
+  border: 5px solid transparent; border-left: 7px solid var(--wire); border-right: 0;
+}
+.mnode small { font-size: 12.5px; color: #9aa6af; margin-top: 2px; }
+.mnode-root { font: 700 26px/1 var(--display); padding: 14px 24px; min-width: 0; }
+.mnode-cond { border-style: dashed; }
+.mnode-leaf { background: transparent; border-color: rgba(233,237,240,.35); color: #b9c3ca; font-size: 14.5px; }
+/* a motor csempeszínei a főmenü pontjain */
+.mnode[class*="c-"] { border-left-width: 6px; font-weight: 600; }
+.c-nav { border-left-color: #16a085; }
+.c-music { border-left-color: #e38b4f; }
+.c-msg { border-left-color: #3d8fd6; }
+.c-phone { border-left-color: #9b8bd8; }
+.c-wx { border-left-color: #5bb8d9; }
+.mtree-legend { margin: 22px 0 0; font-size: 14px; color: #9aa6af; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+.lg { display: inline-block; width: 26px; height: 16px; border-radius: 5px; margin-right: 8px; vertical-align: -3px; }
+.lg-cond { border: 1.5px dashed var(--wire); }
+.lg-leaf { border: 1.5px solid rgba(233,237,240,.35); }
+/* egy oszlopon belül egyforma szélesek a menüpontok (a képernyő-dobozok maradnak szövegnyiek) */
+@media (min-width: 1101px) {
+  .mtree > li > ul > li > .mnode { width: 158px; }
+  .mtree > li > ul > li > ul > li > .mnode:not(.mnode-leaf),
+  .mtree > li > ul > li > ul > li > ul > li > .mnode:not(.mnode-leaf) { width: 176px; }
+}
+
+@media (max-width: 1100px) {
+  .mtree ul { padding-left: 26px; display: block; }
+  .mtree li { display: block; padding: 7px 0 0; }
+  .mtree ul::before { display: none; }
+  .mtree ul > li::before { left: -14px; top: 29px; width: 14px; }
+  .mtree ul > li::after { left: -14px; top: 0; bottom: 0; }
+  .mtree ul > li:first-child::after { top: 0; }
+  .mtree ul > li:last-child::after { bottom: auto; height: 29px; }
+  .mtree ul > li:only-child::after { display: block; }
+  .mtree ul .mnode::before { top: 22px; margin-top: -5px; }
+  .mnode { display: flex; max-width: none; width: max-content; max-width: 100%; min-width: 0; }
+  .mtree > li > ul { margin-left: 14px; }
+  .mtree-board { overflow-x: visible; }
+}
+
 /* ---------------------------------------------------------------- lábléc */
 .foot {
   margin-top: clamp(64px, 9vw, 120px);

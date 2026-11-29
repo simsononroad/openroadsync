@@ -260,7 +260,7 @@ function freshState() {
   return {
     prefs: {
       musicInfo: true, notifPopup: true, notifContent: true, notifFocus: false, phoneControl: true, calls: true,
-      weather: true, rainAlert: true, accel: true, accelTarget: 100,
+      weather: true, rainAlert: true, accel: true, accelTarget: 100, timerMode: 'accel', navApp: 'osmand',
       keymap: JSON.parse(JSON.stringify(KEYMAP_DEFAULTS)),
     },
     destinations: ['Balaton, Tihany', 'Dobogókő', 'Auchan Gödöllő', 'Tata, Öreg-tó'],
@@ -276,6 +276,7 @@ function freshState() {
     nav: { active: false, pending: false, dest: '', steps: [], step: 0 },
     call: { state: 'idle', name: '', number: '', since: 0, volume: 70 },
     acc: { state: 'NO_GPS', speed: 0, startedAt: 0, last: -1, best: -1, lastBest: false, results: [], browse: -1 },
+    sw: { startedAt: -1, stored: 0, lapStart: 0, laps: [] },
     panels: [
       { type: 'text', title: 'Emlékeztető', line1: 'Lánc kenése', line2: '500 km', icon: 'check', color: 'music' },
       { type: 'text', title: 'Jegyzet', line1: 'Garázskód 1234', line2: 'Kulcs a dobozban', icon: '', color: 'phone' },
@@ -309,7 +310,7 @@ scr('main', {
       { title: 'Értesítések', icon: 'msg', app: 'msg', act: () => { openList('notif'); } },
     );
     if (S.prefs.phoneControl || S.prefs.calls || S.shortcuts.length) l.push({ title: 'Telefon', icon: 'phone', app: 'phone', act: () => openList('phoneRoot') });
-    if (S.prefs.accel) l.push({ title: accTitle(), icon: 'nav', app: 'music', sub: S.acc.last >= 0 ? `Legutóbb ${fmtAcc(S.acc.last)}` : '', act: openAccel });
+    if (S.prefs.accel) l.push({ title: timerTitle(), icon: 'nav', app: 'music', sub: timerSub(), act: openAccel });
     if (S.panels.length) l.push({ title: 'Saját', icon: 'card', app: 'nav', act: () => openList('custom') });
     return l;
   },
@@ -512,28 +513,83 @@ function drawQuick() {
   document.querySelectorAll('#quick .qm').forEach((r) => r.setAttribute('fill', +r.dataset.i === ui.quick ? '#4f80b5' : '#2b4766'));
 }
 
-// ---------------------------------------------------------------- gyorsulásmérés (0–100)
-// Állva élesedik, induláskor magától indul, a célsebességnél megáll (a valódi app a GPS-ből,
+// ---------------------------------------------------------------- gyorsulásmérés (0–100) és stopper
+// Egy főmenüpont, két mód; az élő kijelzésen ▴ vált köztük.
+// 0-100: állva élesedik, induláskor magától indul, a célsebességnél megáll (a valódi app a GPS-ből,
 // a lehető leggyakoribb lekéréssel; itt a „Gyorsítás” gomb szimulálja). ▸ új mérés, ▾ eredmények.
+// Stopper: ▸ indít/megállít, ▾ futás közben köridő, megállítva nullázás.
+const navAppName = () => (S.prefs.navApp === 'google' ? 'Google Térkép' : 'OsmAnd');
 const accTitle = () => `0-${S.prefs.accelTarget}`;
 const fmtAcc = (ms) => `${Math.floor(ms / 1000)}.${Math.floor(ms / 100) % 10} s`;
+const swMode = () => S.prefs.timerMode === 'stopwatch';
+const timerTitle = () => (swMode() ? 'Stopper' : accTitle());
+const swRunning = () => S.sw.startedAt >= 0;
+const swElapsed = () => S.sw.stored + (swRunning() ? Date.now() - S.sw.startedAt : 0);
+function fmtSw(ms, tenths) {
+  const s = Math.floor(ms / 1000);
+  const t = s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
+    : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  return tenths && s < 3600 ? `${t}.${Math.floor(ms / 100) % 10}` : t;
+}
+function timerSub() {
+  if (swMode()) return swRunning() ? `Fut: ${fmtSw(swElapsed(), false)}` : swElapsed() > 0 ? `Áll: ${fmtSw(swElapsed(), true)}` : '';
+  return S.acc.last >= 0 ? `Legutóbb ${fmtAcc(S.acc.last)}` : '';
+}
 function openAccel() {
   ui.mode = 'ACCEL'; S.acc.browse = -1;
-  if (S.acc.state === 'NO_GPS') setTimeout(() => { if (S.acc.state === 'NO_GPS') { S.acc.state = 'READY'; render(); log('GPS jel megvan – állsz, a mérés élesítve.'); } }, 1200);
+  if (swMode()) swSchedule();
+  else if (S.acc.state === 'NO_GPS') setTimeout(() => { if (S.acc.state === 'NO_GPS') { S.acc.state = 'READY'; render(); log('GPS jel megvan – állsz, a mérés élesítve.'); } }, 1200);
   render();
 }
+function switchTimerMode() {
+  if (!swMode() && S.acc.state === 'RUNNING') return;   // futó mérés közben nem vált
+  S.prefs.timerMode = swMode() ? 'accel' : 'stopwatch';
+  S.acc.browse = -1;
+  log(`Mód: ${swMode() ? 'stopper (▸ indít/megállít, ▾ köridő / nullázás)' : accTitle()}`);
+  openAccel(); renderApp();
+}
+/** Futó stopper: másodpercenként frissül, a másodperc-váltáshoz igazítva. */
+function swSchedule() {
+  clearTimeout(ui.swTimer);
+  if (!swRunning()) return;
+  ui.swTimer = setTimeout(() => { if (ui.mode === 'ACCEL' && swMode() && swRunning()) { if (!ui.native) render(); swSchedule(); } }, 1000 - (swElapsed() % 1000) + 30);
+}
+function swKey(k) {
+  const w = S.sw;
+  if (k === 'right') {
+    if (swRunning()) { w.stored = swElapsed(); w.startedAt = -1; log(`Stopper megáll: ${fmtSw(w.stored, true)}`); }
+    else { w.startedAt = Date.now(); log('Stopper indul'); }
+    swSchedule();
+  } else if (k === 'down') {
+    if (swRunning()) { const now = swElapsed(); w.laps.push(now - w.lapStart); w.lapStart = now; log(`Köridő ${w.laps.length}: ${fmtSw(w.laps[w.laps.length - 1], true)}`); }
+    else if (swElapsed() > 0) { S.sw = { startedAt: -1, stored: 0, lapStart: 0, laps: [] }; log('Stopper nullázva'); }
+    else return;
+  } else if (k === 'up') { switchTimerMode(); return; }
+  else if (k === 'left' || k === 'back') { clearTimeout(ui.swTimer); backToMain(mainIndex(timerTitle())); return; }
+  render();
+}
+function swTile() {
+  const w = S.sw, t = swElapsed(), run = swRunning();
+  let title, l1, l2;
+  if (run) { title = 'Stopper - fut'; l1 = fmtSw(t, false); l2 = w.laps.length ? `${w.laps.length}. kör: ${fmtSw(w.laps[w.laps.length - 1], true)}` : 'Le: köridő'; }
+  else if (t > 0) { title = 'Stopper - áll'; l1 = fmtSw(t, true); l2 = w.laps.length ? `${w.laps.length} kör, legjobb ${fmtSw(Math.min(...w.laps), true)}` : 'Le: nullázás'; }
+  else { title = 'Stopper'; l1 = fmtSw(0, true); l2 = 'Jobbra: indítás'; }
+  return contentTile('music', title, l1, l2, { up: true, down: run || t > 0, back: true });
+}
 function accKey(k) {
+  if (swMode()) { swKey(k); return; }
   const c = S.acc;
   if (k === 'right') { c.browse = -1; c.state = c.speed > 2 ? 'MOVING' : 'READY'; }
   else if (k === 'down') { if (c.results.length) c.browse = (c.browse + 1) % c.results.length; }
-  else if (k === 'up') c.browse = -1;
-  else if (k === 'left' || k === 'back') { c.browse = -1; backToMain(mainIndex(accTitle())); return; }
+  else if (k === 'up') { if (c.browse >= 0) c.browse = -1; else { switchTimerMode(); return; } }
+  else if (k === 'left' || k === 'back') { c.browse = -1; backToMain(mainIndex(timerTitle())); return; }
   render();
 }
 /** Szimulált gyorsítás: a sebesség 0,2 mp-enként nő (a valódi mérő a GPS-fixekből interpolál). */
 function accelRun() {
   const c = S.acc;
   if (!S.prefs.accel) { log('A gyorsulásmérés a Beállításokban ki van kapcsolva.'); return; }
+  if (swMode()) { S.prefs.timerMode = 'accel'; log('Mód: 0-100'); renderApp(); }
   if (ui.mode !== 'ACCEL') openAccel();
   if (c.state !== 'READY') { log(c.state === 'NO_GPS' ? 'Még nincs GPS jel – várj egy pillanatot.' : 'Előbb állj meg (▸: új mérés).'); return; }
   const a = 4 + Math.random() * 3;   // m/s²
@@ -559,6 +615,7 @@ function accelRun() {
   }, 200);
 }
 function accTile() {
+  if (swMode()) return swTile();
   const c = S.acc;
   let title = `${accTitle()} km/h`, l1, l2;
   const kmh = `${Math.round(c.speed)} km/h`;
@@ -571,7 +628,7 @@ function accTile() {
   else if (c.state === 'RUNNING') { title = `${accTitle()} - mér`; l1 = fmtAcc(Date.now() - c.startedAt); l2 = kmh; }
   else if (c.state === 'DONE') { title = `${accTitle()} km/h - kész`; l1 = fmtAcc(c.last); l2 = c.lastBest ? 'Új legjobb!' : `Legjobb: ${fmtAcc(c.best)}`; }
   else { l1 = 'Nincs GPS jel'; l2 = 'Várj egy kicsit'; }
-  return contentTile('music', title, l1, l2, { up: c.browse >= 0, down: c.results.length > 0, back: true });
+  return contentTile('music', title, l1, l2, { up: c.browse >= 0 || c.state !== 'RUNNING', down: c.results.length > 0, back: true });
 }
 
 // ---------------------------------------------------------------- hívások
@@ -689,7 +746,7 @@ function startNav(dest) {
   ui.mode = 'NAV_LOADING';
   ui.loadingTitle = 'Betöltés…';
   render(); renderApp();
-  log(`OsmAnd: útvonal ide: ${dest}`);
+  log(`${navAppName()}: útvonal ide: ${dest}`);
   clearTimeout(ui.navTimer);
   ui.navTimer = setTimeout(() => {
     const st = STREETS[Math.floor(Math.random() * STREETS.length)];
@@ -1100,7 +1157,11 @@ const APP_TABS = {
     };
     const keys = ['up', 'down', 'left', 'right', 'back'];
     return `<div class="app"><h3>Beállítások</h3>
-      <div class="card"><h4>Gyorsulásmérés (0–100)</h4>${sw('p-accel', p.accel, 'Gyorsulásmérés a motor főmenüjében', 'induláskor indul, a célsebességnél megáll')}
+      <div class="card"><h4>Navigációs app</h4><div class="row"><label for="nav-app">Navigáció ezzel</label><select id="nav-app">
+        <option value="osmand" ${p.navApp === 'osmand' ? 'selected' : ''}>OsmAnd</option><option value="google" ${p.navApp === 'google' ? 'selected' : ''}>Google Térkép</option></select></div>
+        <p>Az utasításokat mindkettő értesítéséből olvassa; a Google Térkép kanyarirányát a nyíl képéből ismeri fel.</p></div>
+      <div class="card"><h4>0-100 és stopper</h4>${sw('p-accel', p.accel, '0-100 / stopper a motor főmenüjében', 'a motoron ▴ vált a két mód között')}
+        <div class="row"><label for="timer-mode">Mód</label><select id="timer-mode"><option value="accel" ${p.timerMode === 'accel' ? 'selected' : ''}>0-100 mérés</option><option value="stopwatch" ${p.timerMode === 'stopwatch' ? 'selected' : ''}>Stopper</option></select></div>
         <div class="row"><label for="acc-target">Célsebesség (km/h)</label><select id="acc-target">${[50, 60, 80, 100, 120, 150, 200].map((v) => `<option ${v === p.accelTarget ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
         ${S.acc.results.length ? `<p>${S.acc.results.map((r) => `0-${p.accelTarget}: ${fmtAcc(r.ms)}${r.ms === S.acc.best ? ' ★' : ''}`).join(' · ')}</p>` : ''}</div>
       <div class="card"><h4>Saját csempék</h4>
@@ -1121,7 +1182,7 @@ const APP_TABS = {
         ${sw('p-notifFocus', p.notifFocus, 'Tartalom központú', 'a küldő alul, a szöveg nagyban a jobb oldali panelen')}</div>
       <div class="card"><h4>Hívások a motoron</h4>${sw('p-calls', p.calls, 'Hívások kezelése a motor gombjaival', 'fogadás, elutasítás, tárcsázás a névjegyekből')}</div>
       <div class="card"><h4>Telefon vezérlés a motorról</h4>${sw('p-phoneControl', p.phoneControl, 'Bekapcsolás (saját felelősségre)')}</div>
-      <div class="card"><h4>Manőver-ikonok</h4><p>Az app az OsmAnd utasításából felismeri a manővert (balra, jobbra,
+      <div class="card"><h4>Manőver-ikonok</h4><p>Az app az OsmAnd utasításából (Google Térképnél a nyíl képéből) felismeri a manővert (balra, jobbra,
         enyhén, élesen, tartson, körforgalom, visszafordulás, megérkezés), és a motor megfelelő nyilát küldi.
         Ha valamelyik mégsem stimmel, itt átállítható.</p></div>
       <div class="card"><h4>Gombkiosztás – Zene</h4>${keys.map((k) => sel('music', k)).join('')}
@@ -1207,6 +1268,8 @@ document.addEventListener('click', (ev) => {
 document.addEventListener('change', (ev) => {
   const t = ev.target;
   if (t.id === 'sc-type') { $('#sc-what').innerHTML = shortcutWhatHtml(t.value); return; }
+  if (t.id === 'nav-app') { S.prefs.navApp = t.value; log(`Navigációs app: ${navAppName()}`); renderAll(); return; }
+  if (t.id === 'timer-mode') { S.prefs.timerMode = t.value; if (ui.mode === 'ACCEL') openAccel(); renderAll(); return; }
   if (t.id === 'acc-target') { S.prefs.accelTarget = +t.value; S.acc.results = []; S.acc.best = -1; S.acc.last = -1; renderAll(); return; }
   if (t.id?.startsWith('p-')) {
     const k = t.id.slice(2);
