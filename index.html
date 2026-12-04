@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stilus.css?v=5">
+  <link rel="stylesheet" href="stilus.css?v=6">
 </head>
 <body>
 
@@ -36,6 +36,7 @@
         <a class="cta cta-ghost" href="kiprobalas.html">Próbáld ki a böngészőben</a>
       </p>
       <p class="dl-meta">Verzió <span data-apk-ver>1.0</span> · Android 8.0 vagy újabb · <span data-apk-size>5,7 MB</span> · telepítéshez engedélyezni kell az ismeretlen forrásból származó appokat</p>
+      <p class="dl-meta dl-beta" data-beta hidden>Újdonságokat kipróbálnád? <a href="https://github.com/simsononroad/OpenRoadSync_app/tree/main/updates" data-apk-beta>Béta <span data-beta-ver></span> letöltése</a> – korai, kevésbé kipróbált verzió.</p>
       <p class="hero-note">Visszafejtett Bluetooth-protokoll, a kijelzőre küldött üzenetek bájtra
         egyeznek az eredeti appéval.</p>
     </div>
@@ -152,6 +153,8 @@
           érintéssel vezérelhető gombokkal és a legutóbbi értesítés. Állva és fektetve is,
           a képernyő nem alszik el.</p>
         <p>OLED módban a háttér teljesen fekete – ezek a pixelek ki vannak kapcsolva.</p>
+        <p><strong>Motor kijelző mód:</strong> a telefon azt mutatja, ami éppen a motor kijelzőjén van –
+          a csempe színe, a menüpont szövege nagy betűkkel, le nem vágva, alatta a kanyar-sáv a nyíllal.</p>
       </div>
       <div class="shots">
         <a class="phone" href="kepek/dashboard-allo.webp"><img src="kepek/dashboard-allo.webp" width="540" height="1200" loading="lazy"
@@ -160,6 +163,27 @@
              alt="Dashboard OLED módban, fekete háttéren"></a>
         <a class="phone phone-land" href="kepek/dashboard-fekvo.webp"><img src="kepek/dashboard-fekvo.webp" width="1200" height="540" loading="lazy"
              alt="Dashboard fekvő helyzetben: balra az óra, jobbra navigáció, zene, értesítés"></a>
+        <a class="phone phone-oled" href="kepek/dashboard-motor.webp"><img src="kepek/dashboard-motor.webp" width="540" height="1200" loading="lazy"
+             alt="Motor kijelző mód: lila Kapcsolat csempe nagy betűkkel, alatta a kanyar-sáv: 202 m – Forduljon jobbra"></a>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Widgetek és parkolási hely</h3>
+        <p>Amikor leállítod a motort, az app elmenti, hol parkolsz. Egy koppintással a választott
+          térképapp gyalog odavezet – a főképernyőről, az értesítésből vagy widgetről.</p>
+        <ul>
+          <li><strong>Motorhoz</strong> – navigálás a parkoló motorhoz.</li>
+          <li><strong>Motor állapot</strong> – kapcsolat, kapcsoló gomb, motorhoz gomb.</li>
+          <li><strong>Navigáció</strong> – a következő kanyar nyíllal, távolsággal és utcával.</li>
+          <li><strong>Gyors indítás</strong> – Haza, Munka, legközelebbi benzinkút, Motorhoz, Dashboard.</li>
+          <li><strong>0-100</strong> – a legjobb és a legutóbbi idő.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <a class="phone phone-oled" href="kepek/widgetek.webp"><img src="kepek/widgetek.webp" width="540" height="900" loading="lazy"
+             alt="Az OpenRoadSync widgetjei a widgetválasztóban: Motorhoz, 0-100, Motor állapot, Navigáció, Gyors indítás"></a>
       </div>
     </article>
 
@@ -171,6 +195,8 @@
         <ul>
           <li>Világos és sötét téma.</li>
           <li>Gombkiosztás a Zene és a Telefon módhoz, beragadás elleni védelemmel.</li>
+          <li>Beállítások szakaszokba rendezve, kereséssel (ékezet nélkül is talál).</li>
+          <li>Új verziónál szól, és egy gombbal frissít; kérésre a béta kiadásokat is felajánlja.</li>
         </ul>
       </div>
       <div class="shots">
@@ -180,6 +206,8 @@
              alt="Főképernyő sötét témában"></a>
         <a class="phone" href="kepek/gombkiosztas.webp"><img src="kepek/gombkiosztas.webp" width="540" height="1200" loading="lazy"
              alt="Gombkiosztás: Zene és Telefon vezérlés módban mind az öt gomb beállítható"></a>
+        <a class="phone phone-oled" href="kepek/beallitasok.webp"><img src="kepek/beallitasok.webp" width="540" height="1200" loading="lazy"
+             alt="Beállítások sötét témában: kereső, Motor és A motor kijelzőjén szakaszok, jól látható ikonokkal"></a>
       </div>
     </article>
   </section>
@@ -203,7 +231,8 @@
           <li>0-100 gyorsulásmérés tizedmásodpercre vagy stopper köridőkkel (a motoron váltható), és saját csempék (szöveg, akku, net, dátum, naptár)</li>
           <li>Átállítható gombkiosztás és személyre szabható motor menü (sorrend, nevek, ikonok, színek)</li>
           <li>Parkolási hely: a motor leállításakor elmenti, egy gombbal odanavigál (főképernyő, widget, értesítés)</li>
-          <li>Kezdőképernyő-widgetek: Motorhoz, Motor állapot</li>
+          <li>Kezdőképernyő-widgetek: Motorhoz, Motor állapot, Navigáció, Gyors indítás, 0-100</li>
+          <li>Telefonos dashboard, ami a motor kijelzőjét nagy betűkkel mutatja</li>
           <li>Felugró ablakok kikapcsolhatók a motoron</li>
           <li>Telefonos dashboard, OLED móddal</li>
           <li>Fejlesztői mód naplóval</li>
@@ -339,6 +368,8 @@
           <p>Töltsd le, és nyisd meg a letöltések közül. Ha fent van egy régebbi (1.0 előtti)
             OpenRoadSync, előbb távolítsd el – az másik kulccsal van aláírva.</p>
           <p><a class="cta cta-small" href="https://github.com/simsononroad/OpenRoadSync_app/tree/main/updates" data-apk>APK letöltése (<span data-apk-size>5,7 MB</span>)</a></p>
+          <p data-beta hidden>Béta: <a href="https://github.com/simsononroad/OpenRoadSync_app/tree/main/updates" data-apk-beta><span data-beta-ver></span></a>.
+            Ha az appban bekapcsolod a Beállítások → Névjegy és frissítés → „Béta verziók is” kapcsolót, a bétákat is felajánlja frissítésként.</p>
         </li>
         <li>
           <h3>Ismeretlen forrás és Play Protect</h3>
@@ -384,6 +415,6 @@
     a vezetésről – használat saját felelősségre.</p>
 </footer>
 
-<script src="letoltes.js?v=5"></script>
+<script src="letoltes.js?v=6"></script>
 </body>
 </html>
