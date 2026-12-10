@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenRoadSync</title>
   <meta name="description" content="Nem hivatalos RoadSync-helyettesítő Androidra: navigáció OsmAnd-dal vagy Google Térképpel, zene, értesítések és a telefonod vezérlése a Honda kormánygombjairól.">
+  <link rel="icon" href="kepek/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="kepek/logo-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stilus.css?v=7">
+  <link rel="stylesheet" href="stilus.css?v=8">
 </head>
 <body>
 
@@ -81,6 +83,9 @@
           <li>Haza, Munkahely, mentett célok – bármelyik appból felvehetők megosztással.</li>
           <li>Közeli helyek: benzinkút, parkoló, bolt, ATM, szerviz. Találati lista névvel és
             távolsággal; a motoros parkolók és motorszervizek kerülnek előre.</li>
+          <li>Táblák: az aktuális sebességkorlát, és hogy mi jön előtted (lámpa, STOP, traffipax,
+            gyalogátkelő, vasúti átjáró) – az OpenStreetMap adataiból. Kérésre az alsó sávban is,
+            bármelyik menüben.</li>
           <li>Offline térképek, motoros útvonalprofil, előfizetés nélkül.</li>
         </ul>
       </div>
@@ -248,6 +253,7 @@
         <ul>
           <li>Navigáció OsmAnd-dal (offline térkép, motoros profil, fiók nélkül) vagy Google Térképpel</li>
           <li>Közeli helyek OpenStreetMap-ből, találati listával</li>
+          <li>Sebességkorlát és táblák előtted, távolsággal</li>
           <li>Mentett célok megosztással bármelyik appból</li>
           <li>Bármelyik zenelejátszó, hangerő a kormányról</li>
           <li>Bármelyik app értesítése, lapozható listával, tartalom központú nézettel</li>
@@ -295,7 +301,8 @@
   <section id="menu" class="area">
     <h2 class="area-title">A motor menüje</h2>
     <p class="area-lead">Így épül fel a menü a kijelzőn: ▴/▾ lapoz, ▸ belép, ◂ visszalép. Minden lista sorrendje,
-      a pontok neve, ikonja és a főmenü színei átállíthatók a telefonon (Beállítások → Motor menü), a ritkán
+      a pontok neve, ikonja és a főmenü színei átállíthatók a telefonon (Beállítások → Motor menü; a sorrend
+      ujjal húzva), a ritkán
       használt pontok elrejthetők, és az is, melyik pont legyen kijelölve kapcsolódáskor.</p>
     <div class="mtree-board">
       <ul class="mtree" aria-label="A motor menüfája">
@@ -313,6 +320,9 @@
             <li><span class="mnode c-nav">Navigáció</span>
               <ul>
                 <li><span class="mnode mnode-cond">Navigálás · Leállítás<small>navigáció közben</small></span></li>
+                <li><span class="mnode">Táblák</span>
+                  <ul><li><span class="mnode mnode-leaf">sebességkorlát, előtted lévő táblák</span></li></ul>
+                </li>
                 <li><span class="mnode">Haza · Munkahely</span></li>
                 <li><span class="mnode">Mentett célok</span>
                   <ul><li><span class="mnode mnode-leaf">a mentett célok</span></li></ul>
